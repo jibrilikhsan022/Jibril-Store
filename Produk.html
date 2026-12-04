@@ -10,31 +10,28 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigasi -->
     <header>
         <div class="container nav-container">
-            <a href="index.html" class="logo">
+            <a href="Index.html" class="logo">
                 <span class="logo-icon">⚡</span> JIBRIL <span>STORE</span>
             </a>
             <nav>
                 <ul class="nav-links">
-                    <li><a href="index.html">Beranda</a></li>
-                    <li><a href="produk.html" class="active">Produk</a></li>
-                    <li><a href="kontak.html">Kontak <span id="nav-cart-badge" class="badge">0</span></a></li>
+                    <li><a href="Index.html">Beranda</a></li>
+                    <li><a href="Produk.html" class="active">Produk</a></li>
+                    <li><a href="Kontak.html">Kontak <span id="nav-cart-badge" class="badge">0</span></a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Katalog Produk -->
     <main class="container section-padding">
         <div class="section-header">
             <span class="sub-tag">KATALOG RESMI</span>
             <h1>Sparepart Pilihan JIBRIL STORE</h1>
-            <p>Klik tombol <strong>Beli</strong> untuk menambahkan suku cadang ke keranjang belanja Anda.</p>
+            <p>Klik tombol <strong>Beli Sekarang</strong> untuk menambahkan suku cadang ke keranjang belanja Anda.</p>
         </div>
 
-        <!-- Ringkasan Keranjang Interaktif -->
         <div class="cart-summary-bar">
             <div class="cart-summary-info">
                 <span class="cart-icon-box">🛒</span>
@@ -45,17 +42,16 @@
             </div>
             <div class="cart-actions">
                 <button onclick="resetKeranjang()" class="btn btn-outline">Reset</button>
-                <a href="kontak.html" class="btn btn-primary">Checkout Pesanan &rarr;</a>
+                <a href="Kontak.html" class="btn btn-primary">Checkout Pesanan &rarr;</a>
             </div>
         </div>
 
-        <!-- Grid 6 Produk Sesuai Ketentuan LKPD -->
         <div class="product-grid">
-            <!-- Produk 1 -->
+            <!-- 1. Oli Mesin -->
             <div class="product-card">
                 <span class="product-badge badge-hot">Terlaris</span>
                 <div class="product-img-wrapper">
-                    <img src="gambar/oli.jpg" alt="Oli Mesin" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Oli+Mesin'">
+                    <img src="gambar/oli.jpg" alt="Oli Mesin">
                 </div>
                 <div class="product-info">
                     <span class="product-category">Pelumas Mesin</span>
@@ -65,11 +61,11 @@
                 </div>
             </div>
 
-            <!-- Produk 2 -->
+            <!-- 2. Kampas Rem -->
             <div class="product-card">
                 <span class="product-badge badge-safe">Original</span>
                 <div class="product-img-wrapper">
-                    <img src="gambar/kampas-rem.jpg" alt="Kampas Rem" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Kampas+Rem'">
+                    <img src="gambar/kampas-rem.jpg" alt="Kampas Rem">
                 </div>
                 <div class="product-info">
                     <span class="product-category">Sistem Pengereman</span>
@@ -79,10 +75,10 @@
                 </div>
             </div>
 
-            <!-- Produk 3 -->
+            <!-- 3. Busi Motor -->
             <div class="product-card">
                 <div class="product-img-wrapper">
-                    <img src="gambar/busi.jpg" alt="Busi Motor" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Busi+Motor'">
+                    <img src="gambar/busi.jpg" alt="Busi Motor">
                 </div>
                 <div class="product-info">
                     <span class="product-category">Pengapian</span>
@@ -92,11 +88,11 @@
                 </div>
             </div>
 
-            <!-- Produk 4 -->
+            <!-- 4. Rantai Motor -->
             <div class="product-card">
                 <span class="product-badge badge-hot">Heavy Duty</span>
                 <div class="product-img-wrapper">
-                    <img src="gambar/rantai.jpg" alt="Rantai Motor" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Rantai+Motor'">
+                    <img src="gambar/rantai.jpg" alt="Rantai Motor">
                 </div>
                 <div class="product-info">
                     <span class="product-category">Penggerak</span>
@@ -106,10 +102,10 @@
                 </div>
             </div>
 
-            <!-- Produk 5 -->
+            <!-- 5. Spion Motor -->
             <div class="product-card">
                 <div class="product-img-wrapper">
-                    <img src="gambar/spion.jpg" alt="Spion Motor" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Spion+Motor'">
+                    <img src="gambar/spion.jpg" alt="Spion Motor">
                 </div>
                 <div class="product-info">
                     <span class="product-category">Aksesoris Body</span>
@@ -119,11 +115,11 @@
                 </div>
             </div>
 
-            <!-- Produk 6 -->
+            <!-- 6. Lampu LED -->
             <div class="product-card">
                 <span class="product-badge badge-new">Super Terang</span>
                 <div class="product-img-wrapper">
-                    <img src="gambar/lampu.jpg" alt="Lampu LED" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Lampu+LED'">
+                    <img src="gambar/lampu.jpg" alt="Lampu LED">
                 </div>
                 <div class="product-info">
                     <span class="product-category">Penerangan</span>
@@ -135,7 +131,6 @@
         </div>
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="container footer-content">
             <div class="footer-brand">
