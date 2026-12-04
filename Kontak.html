@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak & Pemesanan - JIBRIL STORE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigasi -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span> JIBRIL <span>STORE</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="produk.html">Produk</a></li>
+                    <li><a href="kontak.html" class="active">Kontak <span id="nav-cart-badge" class="badge">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Kontak & Form Pemesanan -->
+    <main class="container section-padding">
+        <div class="section-header">
+            <span class="sub-tag">CHECKOUT & LAYANAN</span>
+            <h1>Kontak & Pemesanan JIBRIL STORE</h1>
+            <p>Periksa keranjang Anda dan isi formulir pemesanan di bawah ini.</p>
+        </div>
+
+        <div class="contact-layout">
+            <!-- Informasi Toko -->
+            <div class="store-info-card">
+                <h2>📍 Informasi Toko</h2>
+                <p class="store-desc">Kunjungi gerai fisik kami atau hubungi admin untuk konsultasi kecocokan sparepart motor Anda.</p>
+                
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-icon">🏪</span>
+                        <div>
+                            <strong>Nama Toko</strong>
+                            <span>JIBRIL STORE</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🗺️</span>
+                        <div>
+                            <strong>Alamat</strong>
+                            <span>Jl. Raya Otomotif No. 45, Sukabumi, Jawa Barat</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📞</span>
+                        <div>
+                            <strong>Telepon / WhatsApp</strong>
+                            <span>0812-3456-7890</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">⏰</span>
+                        <div>
+                            <strong>Jam Buka</strong>
+                            <span>Senin - Sabtu (08.00 - 17.00 WIB)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Item dari Keranjang -->
+                <div class="cart-detail-box">
+                    <div class="cart-detail-header">
+                        <h3>🛒 Keranjang Belanja (<span id="cart-count">0</span>)</h3>
+                        <button type="button" onclick="resetKeranjang()" class="btn-text-danger">Hapus Semua</button>
+                    </div>
+                    <ul id="cart-items-list" class="cart-list">
+                        <li>Belum ada produk dipilih dari katalog.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Form Pemesanan -->
+            <div class="order-form-card">
+                <h2>📝 Formulir Pemesanan</h2>
+                <form id="orderForm" novalidate>
+                    <div class="form-group">
+                        <label for="namaPembeli">Nama Lengkap Pembeli *</label>
+                        <input type="text" id="namaPembeli" placeholder="Contoh: Ahmad Fauzi">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nomorHp">Nomor HP / WhatsApp *</label>
+                        <input type="tel" id="nomorHp" placeholder="Contoh: 081234567890">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pilihProduk">Tambah Produk Langsung (Opsional)</label>
+                            <select id="pilihProduk" onchange="hitungTotalForm()">
+                                <option value="0" data-nama="-">-- Pilih Produk --</option>
+                                <option value="45000" data-nama="Oli Mesin">Oli Mesin - Rp45.000</option>
+                                <option value="35000" data-nama="Kampas Rem">Kampas Rem - Rp35.000</option>
+                                <option value="20000" data-nama="Busi Motor">Busi Motor - Rp20.000</option>
+                                <option value="85000" data-nama="Rantai Motor">Rantai Motor - Rp85.000</option>
+                                <option value="40000" data-nama="Spion Motor">Spion Motor - Rp40.000</option>
+                                <option value="55000" data-nama="Lampu LED">Lampu LED - Rp55.000</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jumlahBeli">Jumlah</label>
+                            <input type="number" id="jumlahBeli" value="1" min="1" onchange="hitungTotalForm()" onkeyup="hitungTotalForm()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamatPengiriman">Alamat Pengiriman Lengkap *</label>
+                        <textarea id="alamatPengiriman" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kecamatan, dan kota..."></textarea>
+                    </div>
+
+                    <div class="total-box">
+                        <div>
+                            <span>Total Pembayaran</span>
+                            <small>Sudah termasuk item di keranjang</small>
+                        </div>
+                        <strong id="totalHargaDisplay">Rp0</strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">Konfirmasi Pesanan Sekarang &rarr;</button>
+                </form>
+
+                <!-- Kotak Notifikasi Hasil Konfirmasi -->
+                <div id="notifikasiPesanan" class="notification-box" style="display: none;"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <strong>⚡ JIBRIL STORE</strong>
+                <p>Pusat Sparepart Motor Terpercaya & Berkualitas.</p>
+            </div>
+            <p class="copyright">&copy; 2026 JIBRIL STORE. Project PSAS Pemrograman Web XI PPLG.</p>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk - JIBRIL STORE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigasi -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span> JIBRIL <span>STORE</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="produk.html" class="active">Produk</a></li>
+                    <li><a href="kontak.html">Kontak <span id="nav-cart-badge" class="badge">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Katalog Produk -->
+    <main class="container section-padding">
+        <div class="section-header">
+            <span class="sub-tag">KATALOG RESMI</span>
+            <h1>Sparepart Pilihan JIBRIL STORE</h1>
+            <p>Klik tombol <strong>Beli</strong> untuk menambahkan suku cadang ke keranjang belanja Anda.</p>
+        </div>
+
+        <!-- Ringkasan Keranjang Interaktif -->
+        <div class="cart-summary-bar">
+            <div class="cart-summary-info">
+                <span class="cart-icon-box">🛒</span>
+                <div>
+                    <p class="cart-label">Total Keranjang (<strong id="cart-count">0</strong> item)</p>
+                    <h3 id="cart-total-preview" class="cart-total-text">Rp0</h3>
+                </div>
+            </div>
+            <div class="cart-actions">
+                <button onclick="resetKeranjang()" class="btn btn-outline">Reset</button>
+                <a href="kontak.html" class="btn btn-primary">Checkout Pesanan &rarr;</a>
+            </div>
+        </div>
+
+        <!-- Grid 6 Produk Sesuai Ketentuan LKPD -->
+        <div class="product-grid">
+            <!-- Produk 1 -->
+            <div class="product-card">
+                <span class="product-badge badge-hot">Terlaris</span>
+                <div class="product-img-wrapper">
+                    <img src="gambar/oli.jpg" alt="Oli Mesin" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Oli+Mesin'">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Pelumas Mesin</span>
+                    <h3>Oli Mesin</h3>
+                    <p class="price">Rp45.000</p>
+                    <button class="btn btn-primary btn-block" onclick="tambahKeKeranjang('Oli Mesin', 45000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="product-card">
+                <span class="product-badge badge-safe">Original</span>
+                <div class="product-img-wrapper">
+                    <img src="gambar/kampas-rem.jpg" alt="Kampas Rem" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Kampas+Rem'">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Sistem Pengereman</span>
+                    <h3>Kampas Rem</h3>
+                    <p class="price">Rp35.000</p>
+                    <button class="btn btn-primary btn-block" onclick="tambahKeKeranjang('Kampas Rem', 35000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="gambar/busi.jpg" alt="Busi Motor" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Busi+Motor'">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Pengapian</span>
+                    <h3>Busi Motor</h3>
+                    <p class="price">Rp20.000</p>
+                    <button class="btn btn-primary btn-block" onclick="tambahKeKeranjang('Busi Motor', 20000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Produk 4 -->
+            <div class="product-card">
+                <span class="product-badge badge-hot">Heavy Duty</span>
+                <div class="product-img-wrapper">
+                    <img src="gambar/rantai.jpg" alt="Rantai Motor" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Rantai+Motor'">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Penggerak</span>
+                    <h3>Rantai Motor</h3>
+                    <p class="price">Rp85.000</p>
+                    <button class="btn btn-primary btn-block" onclick="tambahKeKeranjang('Rantai Motor', 85000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Produk 5 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="gambar/spion.jpg" alt="Spion Motor" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Spion+Motor'">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Aksesoris Body</span>
+                    <h3>Spion Motor</h3>
+                    <p class="price">Rp40.000</p>
+                    <button class="btn btn-primary btn-block" onclick="tambahKeKeranjang('Spion Motor', 40000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Produk 6 -->
+            <div class="product-card">
+                <span class="product-badge badge-new">Super Terang</span>
+                <div class="product-img-wrapper">
+                    <img src="gambar/lampu.jpg" alt="Lampu LED" onerror="this.src='https://placehold.co/400x300/1e293b/f97316?text=Lampu+LED'">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Penerangan</span>
+                    <h3>Lampu LED</h3>
+                    <p class="price">Rp55.000</p>
+                    <button class="btn btn-primary btn-block" onclick="tambahKeKeranjang('Lampu LED', 55000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <strong>⚡ JIBRIL STORE</strong>
+                <p>Pusat Sparepart Motor Terpercaya & Berkualitas.</p>
+            </div>
+            <p class="copyright">&copy; 2026 JIBRIL STORE. Project PSAS Pemrograman Web XI PPLG.</p>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
